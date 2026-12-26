@@ -1,28 +1,30 @@
 // The hidden channel. One button: the wizard blows a smoke ring, you time it so a saucer flies into it.
 function smokeBreak(tv){
- const $=i=>document.getElementById(i), g=$('g'), cv=$('gc'), c=cv.getContext('2d'), vid=$('vg'), MX=500, MY=722, calm=tv.calm;
+ const $=i=>document.getElementById(i), g=$('g'), cv=$('gc'), c=cv.getContext('2d'), vid=$('vg'), MY=722, calm=tv.calm;
  const pic=u=>Object.assign(new Image(),{src:u}); let ufo,gold,puffP;
- let W=0,H=0,S=1,oy=0,ox=0,state='off',raf=0,last=0,time=0,score=0,chain=0,top=0,caught=0,cool=0,spawn=0,rings=[],saucers=[],words=[],smoke=[],flash=0;
+ let wide=false,W=0,H=0,S=1,oy=0,ox=0,state='off',raf=0,last=0,time=0,score=0,chain=0,top=0,caught=0,cool=0,spawn=0,rings=[],saucers=[],words=[],smoke=[],flash=0;
  try{top=+localStorage.getItem('wiz420best')||0}catch(e){}
  const blob=()=>{const k=document.createElement('canvas');k.width=k.height=64;const x=k.getContext('2d'),q=x.createRadialGradient(32,32,0,32,32,32);q.addColorStop(0,'rgba(236,232,245,.62)');q.addColorStop(.5,'rgba(214,208,232,.26)');q.addColorStop(1,'rgba(200,195,225,0)');x.fillStyle=q;x.fillRect(0,0,64,64);return k};
- function size(){const r=g.getBoundingClientRect(),wide=innerWidth>=800||innerWidth>innerHeight;H=r.height;W=wide?Math.min(r.width,H*(H>420?.84:1.25)):r.width;const d=Math.min(devicePixelRatio||1,2);
-  for(const e of[cv,vid]){e.style.width=W+'px';e.style.height=H+'px';e.style.left=(r.width-W)/2+'px'}cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);
-  S=Math.max(W/720,H/1280);const seen=H/S;oy=Math.max(0,Math.min(1280-seen,MY+110-seen));ox=(720-W/S)/2;vid.style.objectPosition=`50% ${1280-seen>1?oy/(1280-seen)*100:0}%`}
- const mx=()=>(MX-ox)*S, my=()=>(MY-oy)*S, sky=()=>Math.max(70,(430-oy)*S), u=()=>Math.min(W,520)/390;
+ // a wide screen gets the wide campfire, a tall one the tall one; either way the scene fills it edge to edge
+ function size(){const r=g.getBoundingClientRect();W=r.width;H=r.height;wide=W>H*1.05;const d=Math.min(devicePixelRatio||1,2),SW=wide?1536:720,SH=wide?864:1280,n=wide?'campw':'campm';
+  for(const e of[cv,vid]){e.style.width=W+'px';e.style.height=H+'px';e.style.left=0}cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);
+  S=Math.max(W/SW,H/SH);const seen=H/S;oy=Math.max(0,Math.min(SH-seen,MY+110-seen));ox=(SW-W/S)/2;vid.style.objectPosition=`50% ${SH-seen>1?oy/(SH-seen)*100:0}%`;
+  if(vid.dataset.n!==n){vid.dataset.n=n;vid.poster='v/'+n+'.jpg';vid.src='v/'+n+'.mp4';if(!calm&&state!=='off')vid.play().catch(()=>{})}}
+ const mx=()=>((wide?908:500)-ox)*S, my=()=>(MY-oy)*S, sky=()=>Math.max(70,(430-oy)*S), u=()=>wide?Math.min(2.2,Math.max(.95,H/455)):Math.min(W,520)/390, band=()=>{const a=Math.max(52,H*.17),b=Math.max(a+H*.12,sky()*.86);return a+Math.random()*(b-a)}, lane=()=>wide?H*1.05:W;
  const hud=()=>{$('gs').textContent=score;$('gt').textContent='0:'+String(Math.max(0,Math.ceil(time))).padStart(2,'0');$('gs2').textContent=score;$('gt2').textContent='0:'+String(Math.max(0,Math.ceil(time))).padStart(2,'0');$('gx').textContent=$('gx2').textContent=chain>1?'x'+Math.min(chain,5):''};
  function card(h,p,b){$('gh').textContent=h;$('gp').innerHTML=p;$('gcard').hidden=false;tv.app.classList.remove('gp');document.querySelectorAll('.puff').forEach(x=>x.textContent=b)}
- function enter(){if(state!=='off')return;state='card';ufo=ufo||pic('i/ufo.webp');gold=gold||pic('i/ufo-gold.webp');puffP=puffP||blob();if(!vid.src){vid.poster='v/campm.jpg';vid.src='v/campm.mp4'}g.hidden=false;tv.app.classList.add('gm');size();if(!calm)vid.play().catch(()=>{});
+ function enter(){if(state!=='off')return;state='card';ufo=ufo||pic('i/ufo.webp');gold=gold||pic('i/ufo-gold.webp');puffP=puffP||blob();g.hidden=false;tv.app.classList.add('gm');size();if(!calm)vid.play().catch(()=>{});
   time=30;score=0;chain=0;saucers=[];rings=[];words=[];hud();$('gshare').hidden=true;card('you found channel 420','blow smoke rings around the saucers.<br>30 seconds. gold ones add time.','start');last=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);try{localStorage.setItem('wiz420','1')}catch(e){}}
  function leave(){if(state==='off')return;state='off';cancelAnimationFrame(raf);vid.pause();g.hidden=true;tv.app.classList.remove('gm','gp')}
- function start(){state='play';time=30;score=chain=caught=0;cool=spawn=0;saucers=[];rings=[];words=[];$('gcard').hidden=true;tv.app.classList.add('gp');document.querySelectorAll('.puff').forEach(x=>x.textContent='puff');hud()}
+ function start(){state='play';time=30;score=chain=caught=0;cool=spawn=0;if(!wide)saucers=[];rings=[];words=[];$('gcard').hidden=true;tv.app.classList.add('gp');document.querySelectorAll('.puff').forEach(x=>x.textContent='puff');hud()}
  const RANK=[[0,'the saucers got away'],[10,'campfire rookie'],[200,'ring blower'],[600,'smoke ranger'],[1200,'grand smoking wizard']];
  function end(){state='over';state='card';cool=.7;const best=score>top;if(best){top=score;try{localStorage.setItem('wiz420best',top)}catch(e){}}const r=RANK.filter(x=>score>=x[0]).pop()[1];
   card(r,`<b>${score}</b> points, ${caught} saucer${caught===1?'':'s'}<br>${best&&score?'new best':'best: '+top}`,'again');$('gshare').hidden=!score;tv.beep([392,523,659],.12)}
  function puff(){if(state==='card'){if(cool<=0)start();return}if(state!=='play'||cool>0)return;cool=.36;rings.push({x:mx(),y:my(),t:0,seed:Math.random()*9});tv.noise(.22,700,.22,.5)}
  function add(){const fast=30-time>8&&Math.random()<.3,isG=Math.random()<.13,dir=Math.random()<.5?1:-1,w=(fast?62:isG?74:88)*u();
-  saucers.push({dir,w,h:w*.25,x:dir>0?-w:W+w,y0:sky()*(.2+Math.random()*.62),v:W*((fast?.52:isG?.42:.27)+(30-Math.min(30,time))*.0045)*(.9+Math.random()*.25),a:Math.random()*6,pts:isG?30:fast?20:10,gold:isG,s:'fly',t:0})}
+  saucers.push({dir,w,h:w*.25,x:dir>0?-w:W+w,y0:wide?band():sky()*(.2+Math.random()*.62),v:lane()*((fast?.52:isG?.42:.27)+(30-Math.min(30,time))*.0045)*(.9+Math.random()*.25),a:Math.random()*6,pts:isG?30:fast?20:10,gold:isG,s:'fly',t:0})}
  function step(d){
-  cool-=d;if(state==='play'){time-=d;spawn-=d;if(spawn<=0){add();spawn=.95-Math.min(.4,(30-Math.min(30,time))*.016)+Math.random()*.25}if(time<=0){end()}}
+  cool-=d;if(state==='play'){time-=d;spawn-=d;if(spawn<=0){add();spawn=.95-Math.min(.4,(30-Math.min(30,time))*.016)+Math.random()*.25}if(time<=0){end()}}else if(wide&&state==='card'&&!calm){spawn-=d;if(spawn<=0){add();spawn=1.5}}
   for(const r of rings){r.t+=d;const D=my()+40;r.y=my()-D*(1-Math.pow(1-Math.min(1,r.t/1.25),1.7));r.rx=(9+34*Math.min(1,r.t/.8))*u();
    if(!r.hit)for(const s of saucers)if(s.s==='fly'&&Math.abs(s.x-r.x)<r.rx*.75+s.w*.24&&Math.abs(s.y-r.y)<13*u()){r.hit=s;s.s='got';s.ring=r;chain++;caught++;const m=Math.min(chain,5),p=s.pts*m;if(state==='play'){score+=p;if(s.gold)time=Math.min(35,time+3)}words.push({x:s.x,y:s.y-14,t:0,s:'+'+p+(s.gold?'  +3s':''),g:s.gold});tv.beep(s.gold?[660,880,1175]:[330+chain*55,495+chain*55],.09);flash=s.gold?.35:.16;break}
    if(!r.hit&&r.t>1.25&&!r.gone){r.gone=1;if(state==='play')chain=0}}
