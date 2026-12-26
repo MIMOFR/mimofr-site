@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>mimofr (mimo) | smoking wizard, beats + merch</title>
+<meta name="description" content="mimofr (mimo, @mimofrl): the smoking wizard creator and producer. stream the music, shop smoking wizard merch, grab beats and drum kits.">
+<link rel="canonical" href="https://mimofr.com/">
+<meta property="og:title" content="mimofr (mimo) | smoking wizard, beats + merch">
+<meta property="og:image" content="https://mimofr.com/assets/favicon-512.jpg">
+<meta property="og:url" content="https://mimofr.com">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://mimofr.com/assets/favicon-512.jpg">
+<meta name="twitter:title" content="mimofr">
+<meta name="twitter:description" content="producer · wizardcore · #mimomethod">
+<link rel="icon" type="image/jpeg" sizes="32x32" href="/assets/favicon-32.jpg">
+<link rel="icon" type="image/jpeg" sizes="192x192" href="/assets/favicon-192.jpg">
+<link rel="icon" type="image/jpeg" sizes="512x512" href="/assets/favicon-512.jpg">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-192.jpg">
+<meta name="theme-color" content="#000000">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+@font-face{font-family:Menu;src:url(dvd/f/SpectralSC.ttf);font-display:block}
+@font-face{font-family:Uncial;src:url(dvd/f/Metamorphous.ttf);font-display:block}
+@font-face{font-family:Friz;src:url(dvd/f/Caudex.ttf);font-weight:700;font-display:block}
+@font-face{font-family:Brush;src:url(dvd/f/TradeWinds.ttf);font-display:block}
+@font-face{font-family:Body;src:url(dvd/f/DMSans.ttf);font-weight:400 700}
+:root{color-scheme:dark;--ink:#f6f1e4;--mf:Menu;--ls:0;
+/* storm disc: electric blue, after Big Trouble in Little China */
+--y:#ffd83d;--cap:#ffe27a;--f1:#a7e2ff;--f2:#0d54e6;--f3:#51b9ff;--glow:#1a72ff;--dk:#0a2f8c;--b1:#f0faff;--b2:#4da9ff;--b3:#0b46ff;--wash:#0a3cff4a;--sky:hue-rotate(185deg) saturate(1.5) brightness(.34) blur(5px)}
+/* fire disc: burning frames, after Mortal Kombat */
+[data-disc=fire]{--y:#ffc53a;--cap:#fff;--f1:#ffe0a0;--f2:#b81c00;--f3:#ff7a1e;--glow:#ff3d00;--dk:#5a1200;--b1:#fff4c8;--b2:#ff8a1f;--b3:#ff2a00;--wash:#ff2a0038;--sky:sepia(1) saturate(3.4) hue-rotate(-32deg) brightness(.3) blur(5px)}
+/* dragon disc: gold frames, green magic, after Dungeons & Dragons */
+[data-disc=dragon]{--rs:14.5px;--mf:Uncial;--y:#8dffcb;--cap:#f3dfa4;--f1:#f7dc92;--f2:#4c3108;--f3:#b98325;--glow:#0f9d5c;--dk:#2a1c05;--b1:#e9fff3;--b2:#37e39b;--b3:#00a65a;--wash:#00a65a2e;--sky:sepia(.6) saturate(1.3) brightness(.36) blur(5px)}
+*{box-sizing:border-box;margin:0;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#000;color:var(--ink);overflow:hidden}
+body{font:400 15px/1.3 Body,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a,button{color:inherit;text-decoration:none;background:none;border:0;font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--y);outline-offset:4px}
+.pg{position:fixed;inset:0;height:100vh;height:100dvh;visibility:hidden;opacity:0;overflow:hidden}
+.pg.on{visibility:visible;opacity:1}
+/* main menu */
+#main .bg{position:absolute;left:0;right:0;top:var(--top,12%);height:78%;background:#000}
+#main video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+@media(max-width:899px){#hero{transform:translateY(var(--up,0));-webkit-mask-image:linear-gradient(#000 78%,#0000 99%);mask-image:linear-gradient(#000 78%,#0000 99%)}}
+#main video.alt{opacity:0;transition:opacity .35s}#main video.alt.on{opacity:1}
+#main:before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(#000 var(--top,12%),#000a calc(var(--top,12%) + 5%),#0000 calc(var(--top,12%) + 17%)),linear-gradient(#0000 44%,#0009 60%,#000d 74%,#000 90%)}
+.title{position:absolute;z-index:2;top:1.4%;left:0;right:0;text-align:center}.title:before{content:"";position:absolute;inset:-6% 0 -14%;background:radial-gradient(closest-side,#000b,#0006 55%,#0000);z-index:-1}
+.title img{width:min(calc(var(--lw)*1vw),calc(var(--lw)*.5vh));display:block;margin:0 auto;filter:drop-shadow(0 4px 6px #000d) drop-shadow(0 0 26px color-mix(in srgb,var(--glow) 34%,#0000))}.title.hit img{animation:hit .5s linear}@keyframes hit{0%{filter:brightness(1)}8%{filter:brightness(1.75) drop-shadow(0 0 22px var(--b2))}22%{filter:brightness(1.05)}34%{filter:brightness(1.45) drop-shadow(0 0 18px var(--b2))}100%{filter:brightness(1)}}
+.menu{position:absolute;z-index:2;left:0;right:0;bottom:15.2%;display:flex;flex-direction:column;align-items:center}
+.menu a,.menu button{position:relative;font:clamp(21px,3.1vh,27px)/1 var(--mf);padding:clamp(8px,1.25vh,12px) 18px;min-height:44px;text-shadow:0 2px 3px #000,0 0 12px #000}
+.menu .sel{color:var(--y);text-shadow:0 0 16px #ffae0077,0 2px 3px #000}
+.menu svg{position:absolute;left:-14px;right:-14px;bottom:-6px;width:calc(100% + 28px);height:20px;overflow:visible;visibility:hidden;pointer-events:none}
+.menu .sel svg{visibility:visible}
+.bolt path{fill:none;stroke-linejoin:bevel}.bolt .g3{stroke:var(--b3);stroke-width:11;opacity:.35;filter:blur(5px)}.bolt .g2{stroke:var(--b2);stroke-width:4.5;opacity:.8;filter:blur(1.6px)}.bolt .g1{stroke:var(--b1);stroke-width:1.5}
+.foot{position:absolute;z-index:2;left:0;right:0;bottom:2.4%;text-align:center;text-shadow:0 1px 4px #000}
+.soc{display:flex;justify-content:center;gap:8px;margin-top:4px}.soc a,.snd{display:grid;place-items:center;width:44px;height:44px}.soc svg{width:21px;height:21px;fill:currentColor}
+.foot b{font-weight:600}.foot .st span+span{margin-left:18px}
+.snd{position:absolute;z-index:6;right:6px;top:6px;visibility:hidden}.snd.on{visibility:visible}.snd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}.snd.off .w{display:none}
+/* scenes */
+#scenes{background:#02040c}
+#scenes>.sky{position:absolute;inset:-4%;background:var(--pic) 50% 50%/cover;filter:var(--sky)}
+#scenes:before{content:"";position:absolute;z-index:1;inset:0;background:radial-gradient(60% 70% at 50% 50%,var(--wash),#0000 70%),linear-gradient(#0009,#0000 25% 75%,#000b)}
+#mid{position:absolute;z-index:1;inset:0;width:100%;height:100%;overflow:visible}
+#mid .g3{stroke-width:34;filter:blur(13px);opacity:.55}#mid .g2{stroke-width:9;filter:blur(3px)}#mid .g1{stroke-width:3}
+.in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;padding:16px 20px 12px;max-width:1080px;margin:0 auto}
+h2{font:400 clamp(27px,4vh,44px)/1.1 var(--mf);text-align:center;margin:2px 0 14px;text-shadow:0 0 14px var(--glow),0 2px 4px #000}
+.g{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:10px 30px}
+.g a{display:flex;flex-direction:column}
+.fr{position:relative;flex:1;min-height:0;border-radius:13px;border:3px solid var(--f1);box-shadow:0 0 0 3px var(--f2),0 0 0 5px var(--f3),0 0 24px 7px color-mix(in srgb,var(--glow) 69%,transparent),inset 0 0 0 3px var(--dk);overflow:hidden;background:#000}
+.fr video{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);object-fit:cover;border-radius:8px}
+.fr:after{content:"";position:absolute;inset:3px;border-radius:8px;box-shadow:inset 0 0 14px var(--dk)}
+.cap{font:clamp(16px,2.2vh,22px)/1.1 var(--mf);font-variant-numeric:lining-nums;color:var(--cap);text-align:center;padding:12px 0 2px;white-space:nowrap;text-shadow:0 2px 3px #000}
+.g a.sel .fr{border-color:#fff3b0;box-shadow:0 0 0 3px #d99a00,0 0 0 5px #ffd83d,0 0 30px 9px #ffb300a0,inset 0 0 0 3px #5a3a00}.g a.sel .cap{color:#fff}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:8px}
+.rng{display:flex}.rng button{font:var(--rs,16px)/1 var(--mf);font-variant-numeric:lining-nums;color:var(--cap);width:43px;padding:0;height:44px;white-space:nowrap;text-shadow:0 2px 3px #000}
+.rng [aria-current=true]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;color:#fff}
+.mainb{font:26px/1 Brush;color:var(--y);transform:rotate(-9deg);height:48px;padding:0 6px;text-shadow:2px 2px 0 #7a2b00,0 0 12px #000;letter-spacing:1px}
+.g.two{grid-template-rows:auto;align-content:center}.g.two .fr{flex:none;aspect-ratio:1.62}
+@media(max-width:899px){.g.two{grid-template-columns:1fr;gap:26px}.g.two .cap{font-size:20px}}
+/* gate + flash */
+#gate{position:fixed;z-index:9;inset:0;width:100%;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .25s}
+#gate img{width:min(86vw,560px)}#gate span{font:22px/1 var(--mf);color:var(--y);animation:p 1.6s steps(2,jump-none) infinite}
+@keyframes p{0%{opacity:1}100%{opacity:.25}}
+#gate.gone{opacity:0;pointer-events:none}
+@media(max-width:899px){.foot .st{font-size:14px}}@media(max-width:899px) and (max-height:720px){#hero{transform:translateY(calc(var(--up,0)*1.45))}}
+#fl{position:fixed;z-index:8;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 40%,#fff,#a9d9ff 40%,#2a6cff);opacity:0}#fl.go{animation:f .42s linear}
+@keyframes f{0%{opacity:0}12%{opacity:.95}30%{opacity:.2}42%{opacity:.75}100%{opacity:0}}
+@media(min-width:900px){
+.rng button{font-size:20px;width:58px}
+#main .bg{inset:0;height:auto}#main:before{background:linear-gradient(90deg,#0000 46%,#000a 74%,#000c),linear-gradient(#0000 72%,#000c)}
+.title{left:auto;right:4.5vw;top:5%;width:520px}.title img{width:min(calc(var(--lw)*5.6px),calc(var(--lw)*.72vh))}
+.menu{left:auto;right:7vw;width:430px;bottom:20%}.menu a,.menu button{font-size:clamp(28px,4.1vh,37px);padding:11px 20px}.menu svg{bottom:-4px}
+.foot{left:auto;right:7vw;width:430px;bottom:4%;font-size:17px}
+.in{padding:28px 40px 22px}.g{gap:18px 84px}.fr{border-width:4px;border-radius:18px}.fr video,.fr:after{border-radius:12px}.bar{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:110px}.rng{gap:18px;justify-content:flex-end}.mainb{justify-self:start}.mainb{font-size:36px}h2{margin-bottom:22px}.snd{right:14px;top:14px}}
+@media(prefers-reduced-motion:reduce){#fl.go,#gate span{animation:none}}
+#menu a{white-space:nowrap}.cap i{font-style:normal}@media(max-width:899px){.cap i{display:none}}</style></head><body>
+<section class="pg" id="main" aria-label="main menu">
+<div class="bg"><video id="hero" muted loop playsinline preload="auto"></video><video class="alt" id="alt" muted loop playsinline></video></div>
+<div class="title" id="title"><img id="lg" alt="mimofr presents Smoking Wizard"></div>
+<nav class="menu" id="menu"></nav>
+<div class="foot"><p class="st"><span><b>141M+</b> streams</span><span><b>2.4B</b> views</span></p><div class="soc"><a href="https://instagram.com/mimofrl" target="_blank" rel="noopener" aria-label="instagram"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a><a href="https://tiktok.com/@mimofrl" target="_blank" rel="noopener" aria-label="tiktok"><svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></a><a href="https://x.com/mimofrl" target="_blank" rel="noopener" aria-label="x"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://youtube.com/@mimofrl" target="_blank" rel="noopener" aria-label="youtube"><svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></div></div>
+</section>
+<section class="pg" id="scenes" aria-label="scene selection">
+<div class="sky"></div><svg id="mid" class="bolt"><path class="g3"/><path class="g2"/><path class="g1"/></svg>
+<div class="in"><h2>scene selection</h2><div class="g" id="grid"></div>
+<div class="bar"><div class="rng" id="rng"></div><button class="mainb" id="back">main</button></div></div>
+</section>
+<button class="snd" id="snd" aria-label="sound on or off"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg></button>
+<button id="gate"><img id="glg" alt="mimofr presents Smoking Wizard"><span>tap to enter</span></button>
+<div id="fl"></div><audio id="au" loop preload="auto"></audio>
+<script>{
+const $=i=>document.getElementById(i), wide=matchMedia('(min-width:900px)'), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const L={shop:'https://shop.mimofr.com/?utm_source=mimofr&utm_medium=linkpage',music:'https://distrokid.com/hyperfollow/mimofrandyoungmooski/enoughmp3',beat:'https://www.beatstars.com/mimofr',lib:'https://www.patreon.com/mimofr'};
+// name, clip, link, where to crop
+const scenes=[
+['new music','gold',L.music,'58% 40%'],['the tees','merch',L.shop,'47% 50%'],['visuals pack','pack','https://mimofr.gumroad.com/l/mjnbd','50% 40%'],['beat store','beat',L.beat,'88% 50%'],
+['drumkits','../o/phones','/drumkits.html','62% 60%'],['secret library (patreon)','lib',L.lib,'50% 40%'],['spotify','flute','https://open.spotify.com/artist/6z69NxGmRyHCMFhOZ8H1Va','72% 40%'],['apple music','eclipse','https://music.apple.com/us/artist/mimofr/1640066680','26% 40%'],
+['youtube','yak','https://youtube.com/@mimofrl','46% 40%'],['$wizard on x','x','https://x.com/i/communities/2031864427176476866','30% 40%'],['discord','crew','https://discord.gg/fQuMm52GJP','18% 50%'],['worldwide','carpet','https://plunc-order-drop.lovable.app/','58% 50%'],
+['$wizard coin','throne','https://pump.fun/coin/7XdCaKpqLmKE2K7yr9xaeWB1H2CVZ1oGwxB6hmd9pump','30% 40%'],['media kit','suit','/mediakit.html','68% 40%']];
+const items=[['shop the tees',L.shop,'merch'],['new music',L.music,'gold'],['beat store',L.beat,'beatl'],['secret library (patreon)',L.lib,'lib'],['scene selection','',null]];
+const B='<svg class="bolt"><path class="g3"/><path class="g2"/><path class="g1"/></svg>';
+$('menu').innerHTML=items.map(([t,h])=>h?`<a href="${h}" target="_blank" rel="noopener">${t}${B}</a>`:`<button>${t}${B}</button>`).join('');
+const mi=[...$('menu').children];let cur=-1,page=0,view='gate';
+// a jagged line from a to b, new every time
+const jag=(x1,y1,x2,y2,n,w)=>{let d=`M${x1} ${y1}`;for(let i=1;i<n;i++){const t=(i+(Math.random()-.5)*.7)/n,k=w*(Math.random()*2-1)*Math.min(1,4*t*(1-t)+.25),v=Math.abs(y2-y1)>Math.abs(x2-x1);d+=`L${(x1+(x2-x1)*t+(v?k:0)).toFixed(1)} ${(y1+(y2-y1)*t+(v?0:k)).toFixed(1)}`}return d+`L${x2} ${y2}`};
+const draw=(s,d)=>s.querySelectorAll('path').forEach(p=>p.setAttribute('d',d));
+const strike=()=>{if(view=='main'&&cur>=0){const s=mi[cur].querySelector('svg'),r=s.getBoundingClientRect();draw(s,jag(0,10,r.width,10,Math.round(r.width/13),5))}
+ if(view=='scenes'){const w=innerWidth/2,h=innerHeight;const t0=document.querySelector('h2').getBoundingClientRect().bottom;const h1=document.querySelector('.bar').getBoundingClientRect().top+4;let d=jag(w+(Math.random()*8-4),t0,w,h1,26,wide.matches?26:9);for(let i=0;i<4;i++){const y=h*(.12+.2*i+Math.random()*.1),q=i%2?1:-1;d+=jag(w,y,w+q*(wide.matches?46:18)*(1+Math.random()),y+h*.07,5,7)}draw($('mid'),d)}};
+if(!calm)setInterval(()=>{if(Math.random()<.75)strike()},wide.matches?95:130);
+const pick=i=>{if(i==cur)return;if(cur>=0)fx('move',.85);cur=i;mi.forEach((m,k)=>m.classList.toggle('sel',k==i));strike();
+ const c=items[i][2],a=$('alt');if(wide.matches&&c&&armed){a.src=`dvd/v/${c}.mp4`;a.play().catch(()=>{});a.classList.add('on')}else a.classList.remove('on')};
+let armed=false;
+// a different disc every visit: background, colors, lettering. never the same one twice in a row
+const discs=[['fire','dvd/o/camp',,15,2],['storm','dvd/o/hero',,,3],['storm','dvd/o/subway','19%',,8],['storm','dvd/o/limbo','19%',9,9],['storm','dvd/o/crew','17%',17,10],['fire','dvd/o/wave','17%',14,11],['storm','dvd/o/cast',,0,12],['storm','dvd/o/car',,0,13],['fire','dvd/o/desk',,0,14],['storm','dvd/o/saucer',,0,16],['fire','dvd/o/phones',,0,18],['fire','dvd/o/closet',,0,19],['storm','dvd/o/visor',,0,20],['storm','dvd/o/gold3',,0,21]];
+// his own songs, one per disc style (levels are baked in, phones ignore volume)
+const song={storm:'witch_hunt',dragon:'beholder-slowed',fire:'explosive'};
+const shown=i=>{try{localStorage.setItem('disc3',i)}catch{}};
+let D=(()=>{const h=location.hash.match(/disc-(\d+)/);if(h){const k=discs.findIndex(d=>d[4]==h[1]);if(k>=0)return k}let l=-1,ok=false;try{l=+(localStorage.getItem('disc3')??-1);localStorage.setItem('t',1);ok=true}catch{}if(l<0&&ok)return 1;let n;do n=Math.floor(Math.random()*discs.length);while(n==l);return n})();shown(D);
+// the title is one piece, relit for each disc style
+// while he's picking: each visit steps to the next title, 1 2 3
+const logos=[['k2-',84,1]];const lo=(()=>{const h=location.hash.match(/title-(\d+)/);if(h){const k=logos.findIndex(x=>x[2]==h[1]);if(k>=0)return k}try{const n=(+(localStorage.getItem('tt7')??-1)+1)%logos.length;localStorage.setItem('tt7',n);return n}catch{return Math.floor(Math.random()*logos.length)}})();let LG=lo;
+const setL=l=>{LG=l;const s=logos[l][3]?`dvd/n-${logos[l][0]}.webp`:`dvd/${logos[l][0]}${discs[D][1].slice(6)}.webp`;$('title').style.setProperty('--lw',logos[l][1]);$('title').style.marginTop=(logos[l][4]||0)+'px';$('lg').src=s;if($('glg'))$('glg').src=s};setL(LG);
+// lightning catches the title now and then
+const hit=()=>{const e=$('title');e.classList.remove('hit');void e.offsetWidth;e.classList.add('hit')};if(!calm)setInterval(()=>{if(view=='main'&&Math.random()<.6)hit()},4200);
+const skin=()=>{const r=document.documentElement,d=discs[D];r.dataset.disc=d[0];d[2]?r.style.setProperty('--top',d[2]):r.style.removeProperty('--top');r.style.setProperty('--pic',`url(${d[1]}.jpg)`);$('hero').style.setProperty('--up',-(d[3]||0)+'%')};skin();
+// sound effects
+let ac=null,on=true;const buf={};
+const boot=()=>{try{ac=new (window.AudioContext||webkitAudioContext)();for(const n of ['enter','move','pick','page','back'])raw[n]?.then(b=>ac.decodeAudioData(b.slice(0))).then(b=>{buf[n]=b;if(n=='enter')fx('enter',1)}).catch(()=>{})}catch{}};
+const raw={};for(const n of ['enter','move','pick','page','back'])raw[n]=fetch(`dvd/s/${n}.mp3`).then(r=>r.arrayBuffer());for(const n in raw)raw[n].catch(()=>{});
+const fx=(n,v=.6)=>{if(!ac||!on||!buf[n])return;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=buf[n];g.gain.value=v;s.connect(g).connect(ac.destination);s.start()};
+const flash=()=>{const f=$('fl');f.classList.remove('go');void f.offsetWidth;f.classList.add('go')};
+const show=v=>{if(view!='gate')fx(v=='main'?'back':'pick',v=='main'?.9:.8);view=v;flash();$('main').classList.toggle('on',v=='main');$('scenes').classList.toggle('on',v=='scenes');$('snd').classList.add('on');
+ if(v=='main'){$('hero').play().catch(()=>{});$('grid').innerHTML=''}else{$('hero').pause();fill(page)}strike()};
+const fill=p=>{page=p;$('grid').className=p==3?'g two':'g';$('grid').innerHTML=scenes.slice(p*4,p*4+4).map(([t,c,h,o],i)=>`<a href="${h}" target="_blank" rel="noopener"><div class="fr"><video src="dvd/v/${c}.mp4" poster="dvd/v/${c}.jpg" style="object-position:${o}" muted loop playsinline autoplay></video></div><div class="cap">${p*4+i+1}. ${t.replace(/( \(.*\))/,'<i>$1</i>')}</div></a>`).join('');
+ $('grid').querySelectorAll('video').forEach(v=>{v.muted=true;v.play().catch(()=>{})});
+ $('rng').innerHTML=['1-4','5-8','9-12','13-14'].map((r,i)=>`<button aria-current="${i==p}">${r}</button>`).join('');
+ [...$('rng').children].forEach((b,i)=>b.onclick=()=>{if(i!=page){fx('page',.9);flash();fill(i)}});
+ [...$('grid').children].forEach(a=>{const s=()=>mark(a);a.onpointerenter=s;a.onfocus=s;a.onpointerdown=s})};
+const mark=a=>{if(!a.classList.contains('sel'))fx('move',.85);[...$('grid').children].forEach(x=>x.classList.toggle('sel',x==a))};
+mi.forEach((m,i)=>{const go=()=>{armed=true;pick(i)};m.onpointerenter=go;m.onfocus=go;m.onpointerdown=go});
+document.addEventListener('click',e=>{if(e.target.closest('#menu a,#grid a,.soc a'))fx('pick',.8)});
+mi[4].onclick=()=>show('scenes');$('back').onclick=()=>show('main');
+const src=()=>{const v=$('hero'),n=discs[D][1]+(wide.matches?'':'m');v.poster=`${n}.jpg`;v.src=`${n}.mp4`;if(view=='main')v.play().catch(()=>{})};src();wide.addEventListener('change',src);
+const au=$('au');au.src=`dvd/s/${song[discs[D][0]]}.mp3`;$('snd').onclick=()=>{on=au.paused;au.paused?au.play().catch(()=>{}):au.pause();$('snd').classList.toggle('off',au.paused)};
+$('gate').onclick=()=>{if(view!='gate')return;$('gate').classList.add('gone');setTimeout(()=>$('gate').remove(),300);boot();au.play().catch(()=>$('snd').classList.add('off'));pick(0);show('main')};
+// remote control: arrows and enter, swipe between pages
+addEventListener('keydown',e=>{const k=e.key;if(view=='gate'){if(k=='Enter'||k==' '){e.preventDefault();$('gate').click()}return}
+ if(view=='main'){const d={ArrowDown:1,ArrowUp:-1}[k];if(d){e.preventDefault();mi[(cur+d+5)%5].focus()}}
+ else{const c=[...$('grid').children],i=c.indexOf(document.activeElement),d={ArrowRight:1,ArrowLeft:-1,ArrowDown:2,ArrowUp:-2}[k];
+  if(k=='Escape')show('main');else if(d){e.preventDefault();const n=i<0?0:i+d;if(n>=c.length&&page<3){fx('page',.9);flash();fill(page+1);$('grid').children[0].focus()}else if(n<0&&page>0){fx('page',.9);flash();fill(page-1);$('grid').children[0].focus()}else c[n]?.focus()}}});
+let sx=null;$('scenes').addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});$('scenes').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>60){const n=page+(d<0?1:-1);if(n>=0&&n<4){fx('page',.9);flash();fill(n)}}},{passive:true});
+addEventListener('visibilitychange',()=>{if(document.hidden)au.pause();else if(view!='gate'&&!$('snd').classList.contains('off'))au.play().catch(()=>{})});
+if(location.hash=='#scenes'){$('gate').remove();pick(0);show('scenes')}
+}</script></body></html>
