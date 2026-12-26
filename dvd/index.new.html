@@ -90,6 +90,7 @@ h2{font:400 clamp(27px,4vh,44px)/1.1 var(--mf);text-align:center;margin:2px 0 14
 .menu{left:auto;right:7vw;width:430px;bottom:20%}.menu a,.menu button{font-size:clamp(28px,4.1vh,37px);padding:11px 20px}.menu svg{bottom:-4px}
 .foot{left:auto;right:7vw;width:430px;bottom:4%;font-size:17px}
 .in{padding:28px 40px 22px}.g{gap:18px 84px}.fr{border-width:4px;border-radius:18px}.fr video,.fr:after{border-radius:12px}.bar{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:110px}.rng{gap:18px;justify-content:flex-end}.mainb{justify-self:start}.mainb{font-size:36px}h2{margin-bottom:22px}.snd{right:14px;top:14px}}
+.menu a{display:flex;align-items:center}@media(min-width:900px){.menu{bottom:16%}}@media(min-width:900px) and (max-height:800px){.menu{bottom:15%}.menu a,.menu button{font-size:26px;padding:8px 20px;min-height:0}}
 @media(prefers-reduced-motion:reduce){#fl.go,#gate span{animation:none}}
 #menu a{white-space:nowrap}.cap i{font-style:normal}@media(max-width:899px){.cap i{display:none}}</style></head><body>
 <section class="pg" id="main" aria-label="main menu">
@@ -108,14 +109,14 @@ h2{font:400 clamp(27px,4vh,44px)/1.1 var(--mf);text-align:center;margin:2px 0 14
 <div id="fl"></div><audio id="au" loop preload="auto"></audio>
 <script>{
 const $=i=>document.getElementById(i), wide=matchMedia('(min-width:900px)'), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const L={shop:'https://shop.mimofr.com/?utm_source=mimofr&utm_medium=linkpage',music:'https://distrokid.com/hyperfollow/mimofrandyoungmooski/enoughmp3',beat:'https://www.beatstars.com/mimofr',lib:'https://www.patreon.com/mimofr'};
+const L={shop:'https://shop.mimofr.com/?utm_source=mimofr&utm_medium=linkpage',music:'https://distrokid.com/hyperfollow/mimofrandyoungmooski/enoughmp3',beat:'https://www.beatstars.com/mimofr',lib:'https://www.patreon.com/mimofr',pack:'https://mimofr.gumroad.com/l/mjnbd'};
 // name, clip, link, where to crop
 const scenes=[
-['new music','gold',L.music,'58% 40%'],['the tees','merch',L.shop,'47% 50%'],['visuals pack','pack','https://mimofr.gumroad.com/l/mjnbd','50% 40%'],['beat store','beat',L.beat,'88% 50%'],
-['drumkits','../o/phones','/drumkits.html','62% 60%'],['secret library (patreon)','lib',L.lib,'50% 40%'],['spotify','flute','https://open.spotify.com/artist/6z69NxGmRyHCMFhOZ8H1Va','72% 40%'],['apple music','eclipse','https://music.apple.com/us/artist/mimofr/1640066680','26% 40%'],
+['new music','gold',L.music,'58% 40%'],['the tees','merch',L.shop,'47% 50%'],['visuals pack','pack',L.pack,'50% 40%'],['beat store','beat',L.beat,'88% 50%'],
+['drumkits','../o/phones','/drumkits.html','62% 60%'],['secret library','lib',L.lib,'50% 40%'],['spotify','flute','https://open.spotify.com/artist/6z69NxGmRyHCMFhOZ8H1Va','72% 40%'],['apple music','eclipse','https://music.apple.com/us/artist/mimofr/1640066680','26% 40%'],
 ['youtube','yak','https://youtube.com/@mimofrl','46% 40%'],['$wizard on x','x','https://x.com/i/communities/2031864427176476866','30% 40%'],['discord','crew','https://discord.gg/fQuMm52GJP','18% 50%'],['worldwide','carpet','https://plunc-order-drop.lovable.app/','58% 50%'],
 ['$wizard coin','throne','https://pump.fun/coin/7XdCaKpqLmKE2K7yr9xaeWB1H2CVZ1oGwxB6hmd9pump','30% 40%'],['media kit','suit','/mediakit.html','68% 40%']];
-const items=[['shop the tees',L.shop,'merch'],['new music',L.music,'gold'],['beat store',L.beat,'beatl'],['secret library (patreon)',L.lib,'lib'],['scene selection','',null]];
+const items=[['new music',L.music,'gold'],['visuals pack',L.pack,'pack'],['shop the tees',L.shop,'merch'],['beat store',L.beat,'beatl'],['secret library',L.lib,'lib'],['scene selection','',null]];
 const B='<svg class="bolt"><path class="g3"/><path class="g2"/><path class="g1"/></svg>';
 $('menu').innerHTML=items.map(([t,h])=>h?`<a href="${h}" target="_blank" rel="noopener">${t}${B}</a>`:`<button>${t}${B}</button>`).join('');
 const mi=[...$('menu').children];let cur=-1,page=0,view='gate';
