@@ -158,13 +158,13 @@ const fill=p=>{page=p;$('grid').className=p==3?'g two':'g';$('grid').innerHTML=s
 const mark=a=>{if(!a.classList.contains('sel'))fx('move',.85);[...$('grid').children].forEach(x=>x.classList.toggle('sel',x==a))};
 mi.forEach((m,i)=>{const go=()=>{armed=true;pick(i)};m.onpointerenter=go;m.onfocus=go;m.onpointerdown=go});
 document.addEventListener('click',e=>{if(e.target.closest('#menu a,#grid a,.soc a'))fx('pick',.8)});
-mi[4].onclick=()=>show('scenes');$('back').onclick=()=>show('main');
+mi[mi.length-1].onclick=()=>show('scenes');$('back').onclick=()=>show('main');
 const src=()=>{const v=$('hero'),n=discs[D][1]+(wide.matches?'':'m');v.poster=`${n}.jpg`;v.src=`${n}.mp4`;if(view=='main')v.play().catch(()=>{})};src();wide.addEventListener('change',src);
 const au=$('au');au.src=`dvd/s/${song[discs[D][0]]}.mp3`;$('snd').onclick=()=>{on=au.paused;au.paused?au.play().catch(()=>{}):au.pause();$('snd').classList.toggle('off',au.paused)};
 $('gate').onclick=()=>{if(view!='gate')return;$('gate').classList.add('gone');setTimeout(()=>$('gate').remove(),300);boot();au.play().catch(()=>$('snd').classList.add('off'));pick(0);show('main')};
 // remote control: arrows and enter, swipe between pages
 addEventListener('keydown',e=>{const k=e.key;if(view=='gate'){if(k=='Enter'||k==' '){e.preventDefault();$('gate').click()}return}
- if(view=='main'){const d={ArrowDown:1,ArrowUp:-1}[k];if(d){e.preventDefault();mi[(cur+d+5)%5].focus()}}
+ if(view=='main'){const d={ArrowDown:1,ArrowUp:-1}[k];if(d){e.preventDefault();mi[(cur+d+mi.length)%mi.length].focus()}}
  else{const c=[...$('grid').children],i=c.indexOf(document.activeElement),d={ArrowRight:1,ArrowLeft:-1,ArrowDown:2,ArrowUp:-2}[k];
   if(k=='Escape')show('main');else if(d){e.preventDefault();const n=i<0?0:i+d;if(n>=c.length&&page<3){fx('page',.9);flash();fill(page+1);$('grid').children[0].focus()}else if(n<0&&page>0){fx('page',.9);flash();fill(page-1);$('grid').children[0].focus()}else c[n]?.focus()}}});
 let sx=null;$('scenes').addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});$('scenes').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>60){const n=page+(d<0?1:-1);if(n>=0&&n<4){fx('page',.9);flash();fill(n)}}},{passive:true});
