@@ -88,7 +88,7 @@ function open(k,keep){const p=PG[k];if(!p)return close();if(G?.on){G.leave();tun
  if(!keep){noise(.05,1800,.2);$('pt').focus({preventScroll:true})}
  document.querySelectorAll('#sub button').forEach(b=>b.classList.toggle('on',b.dataset.p===k));if(location.hash!=='#'+k)tag(k)}
 function close(){if(!page)return;if(page==='memes'){MM.stop();if(!calm)A.play().catch(()=>{})}page=null;$('pan').hidden=true;app.classList.remove('pan');document.querySelectorAll('#sub button').forEach(b=>b.classList.remove('on'));tag('tv');fit();back?.focus?.({preventScroll:true})}
-const say=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>$('toast').hidden=true,1800)};
+const say=t=>{$('toast').textContent=t;$('toast').style.top=G?.on?$('hl').getBoundingClientRect().top-2+'px':'';$('toast').hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>$('toast').hidden=true,1800)};
 const copyText=(t,ok,bad='could not copy it here')=>{const no=()=>say(bad);try{navigator.clipboard.writeText(t).then(()=>say(ok),no)}catch(e){no()}};
 const copy=()=>copyText(CA,'contract copied','hold the contract to copy it');
 

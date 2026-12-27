@@ -19,7 +19,7 @@ function smokeBreak(tv){
  function start(){state='play';time=30;score=chain=caught=0;cool=spawn=0;if(!wide)saucers=[];rings=[];words=[];$('gcard').hidden=true;tv.app.classList.add('gp');document.querySelectorAll('.puff').forEach(x=>x.textContent='puff');hud()}
  const RANK=[[0,'the saucers got away'],[10,'campfire rookie'],[200,'ring blower'],[600,'smoke ranger'],[1200,'grand smoking wizard']];
  function end(){state='over';state='card';cool=.7;const best=score>top;if(best){top=score;try{localStorage.setItem('wiz420best',top)}catch(e){}}const r=RANK.filter(x=>score>=x[0]).pop()[1];
-  card(r,`<b>${score}</b> points, ${caught} saucer${caught===1?'':'s'}<br>${best&&score?'new best':'best: '+top}`,'again');$('gshare').hidden=!score;tv.beep([392,523,659],.12)}
+  card(r,`<b>${score}</b> points, ${caught} saucer${caught===1?'':'s'}<br>${best&&score?'new best':'best: '+top}<small>${new Date().toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).toLowerCase()}</small>`,'again');$('gshare').hidden=!score;tv.beep([392,523,659],.12)}
  function puff(){if(state==='card'){if(cool<=0)start();return}if(state!=='play'||cool>0)return;cool=.36;rings.push({x:mx(),y:my(),t:0,seed:Math.random()*9});tv.noise(.22,700,.22,.5)}
  function add(){const fast=30-time>8&&Math.random()<.3,isG=Math.random()<.13,dir=Math.random()<.5?1:-1,w=(fast?62:isG?74:88)*u();
   saucers.push({dir,w,h:w*.25,x:dir>0?-w:W+w,y0:wide?band():sky()*(.2+Math.random()*.62),v:lane()*((fast?.52:isG?.42:.27)+(30-Math.min(30,time))*.0045)*(.9+Math.random()*.25),a:Math.random()*6,pts:isG?30:fast?20:10,gold:isG,s:'fly',t:0})}
@@ -41,9 +41,9 @@ function smokeBreak(tv){
   for(const r of rings)if(!r.hit)ring(r.x,r.y,r.rx,r.rx*.36,Math.min(1,r.t*7)*Math.max(0,1-Math.max(0,r.t-1.2)/.5),r.seed);
   c.globalAlpha=1;c.textAlign='center';for(const w of words){c.globalAlpha=1-Math.max(0,w.t-.5)*2;c.font=`${Math.round(34*u())}px VT,monospace`;c.fillStyle='#000';const x=Math.max(50,Math.min(W-50,w.x));c.fillText(w.s,x+2,w.y-w.t*34+2);c.fillStyle=w.g?'#ffd83a':'#5bff7a';c.fillText(w.s,x,w.y-w.t*34)}
   if(flash>0&&!calm){c.globalAlpha=flash*.5;c.fillStyle='#fff';c.fillRect(0,0,W,H)}c.globalAlpha=1}
- function loop(t){raf=requestAnimationFrame(loop);const d=Math.min(.04,last?(t-last)/1000:0);last=t;if(document.hidden)return;step(d);draw()}
+ function loop(t){raf=requestAnimationFrame(loop);let d=Math.min(.4,last?(t-last)/1000:0);last=t;if(document.hidden)return;while(d>0){const q=Math.min(.034,d);step(q);d-=q}draw()}
  cv.addEventListener('pointerdown',e=>{e.preventDefault();puff()});document.querySelectorAll('.puff').forEach(b=>{b.addEventListener('pointerdown',e=>{e.preventDefault();b.classList.add('dn2');puff()});for(const k of['pointerup','pointercancel','pointerleave'])b.addEventListener(k,()=>b.classList.remove('dn2'));b.addEventListener('click',e=>{if(e.detail===0)puff()})});
  $('gshare').onclick=()=>tv.copyText(`i got ${score} on the secret channel at smokingwizard.xyz. find it.`,'score copied, paste it anywhere');
  addEventListener('resize',()=>state!=='off'&&size());
- return{enter,leave,puff,get on(){return state!=='off'},_:{get s(){return{state,time,score,chain,caught,W,H,mx:mx(),saucers:saucers.map(s=>({x:s.x,y:s.y,v:s.v*s.dir,s:s.s})),my:my()}},set time(v){time=v}}};
+ return{enter,leave,puff,get on(){return state!=='off'}};
 }
